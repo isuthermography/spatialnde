@@ -1,15 +1,15 @@
 import sys
 import numpy as np
 
-from OCC.gp import gp_Pnt2d
-from OCC.gp import gp_Vec
-from OCC.gp import gp_Dir
-from OCC.gp import gp_Pnt
-from OCC.TopAbs import TopAbs_IN
-from OCC.TopAbs import TopAbs_ON
-from OCC.TopAbs import TopAbs_FACE
-from OCC.BRepTopAdaptor import BRepTopAdaptor_FClass2d
-from OCC.ShapeAnalysis import ShapeAnalysis_Surface
+from OCC.Core.gp import gp_Pnt2d
+from OCC.Core.gp import gp_Vec
+from OCC.Core.gp import gp_Dir
+from OCC.Core.gp import gp_Pnt
+from OCC.Core.TopAbs import TopAbs_IN
+from OCC.Core.TopAbs import TopAbs_ON
+from OCC.Core.TopAbs import TopAbs_FACE
+from OCC.Core.BRepTopAdaptor import BRepTopAdaptor_FClass2d
+from OCC.Core.ShapeAnalysis import ShapeAnalysis_Surface
 
 
 def eval_vertex_caduv_coords(polygonalsurface,Faces,Surfaces,SurfObjs,coarsetol,finetol):

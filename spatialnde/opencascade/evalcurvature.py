@@ -4,11 +4,11 @@ from numpy import linalg
 from numpy.linalg import norm
 
 
-from OCC.GeomLProp import GeomLProp_SLProps
-from OCC.gp import gp_Pnt2d
-from OCC.gp import gp_Vec
-from OCC.gp import gp_Dir
-from OCC.gp import gp_Pnt
+from OCC.Core.GeomLProp import GeomLProp_SLProps
+from OCC.Core.gp import gp_Pnt2d
+from OCC.Core.gp import gp_Vec
+from OCC.Core.gp import gp_Dir
+from OCC.Core.gp import gp_Pnt
 
 from .vertexcoords import eval_vertex_caduv_coords
 from .loaders import GetFacesSurfaces
@@ -247,7 +247,7 @@ def evalcurvature(CADsurface,CADu,CADv,finetol,approxoutwardnormal=None):
     # axes:  Which Vertex, tangent u or v, coord x,yz
     return (curvatures,curvaturetangents.transpose(1,0),NormalVec,Uvec,Vvec)
 
-def eval_all_curvatures(polygonalsurface,Faces,Surfaces,SurfObjs,coarsetol,finetol,normaltolerance=0.1,curvaturetolerance=np.Inf,usemeshforsharpedges=True):
+def eval_all_curvatures(polygonalsurface,Faces,Surfaces,SurfObjs,coarsetol,finetol,normaltolerance=0.1,curvaturetolerance=np.inf,usemeshforsharpedges=True):
     # Evaluate curvatures at all vertices, converting CAD units of mm
     # into spatialnde untis of m
     # curvaturetolerance in units of mm^-1

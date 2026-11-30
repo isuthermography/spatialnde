@@ -2,18 +2,18 @@ import sys
 import os
 import os.path
 
-from OCC.TopoDS import topods
-from OCC.TopoDS import TopoDS_Face
-from OCC.TopoDS import TopoDS_Shape
-from OCC.BRep import BRep_Builder
-from OCC.BRep import BRep_Tool
-from OCC.BRepTools import breptools_Read
-from OCC.TopExp import TopExp_Explorer
-from OCC.TopAbs import TopAbs_FACE
+from OCC.Core.TopoDS import topods
+from OCC.Core.TopoDS import TopoDS_Face
+from OCC.Core.TopoDS import TopoDS_Shape
+from OCC.Core.BRep import BRep_Builder
+from OCC.Core.BRep import BRep_Tool
+from OCC.Core.BRepTools import breptools_Read
+from OCC.Core.TopExp import TopExp_Explorer
+from OCC.Core.TopAbs import TopAbs_FACE
 
-from OCC.STEPControl import STEPControl_Reader
-from OCC.IGESControl import IGESControl_Reader
-from OCC.IFSelect import IFSelect_RetDone, IFSelect_ItemsByEntity
+from OCC.Core.STEPControl import STEPControl_Reader
+from OCC.Core.IGESControl import IGESControl_Reader
+from OCC.Core.IFSelect import IFSelect_RetDone, IFSelect_ItemsByEntity
 #from OCC.Display.SimpleGui import init_display
 
 
@@ -80,6 +80,7 @@ def GetFacesSurfaces(BRepShape):
         pass
 
     Surfaces = [  BRep_Tool().Surface(Face) for Face in Faces ] 
-    SurfObjs = [ Surface.GetObject() for Surface in Surfaces ]
-
+    #SurfObjs = [ Surface.GetObject() for Surface in Surfaces ]
+    #In modern pythonocc-core there is no longer distinction between surfaces and surface objects.
+    SurfObjs = [ Surface for Surface in Surfaces ]
     return (Faces,Surfaces,SurfObjs)
